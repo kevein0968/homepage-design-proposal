@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>品牌形象網站 首頁視覺設計提案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+TC:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f0e0c; --card:#171512; --line:#2b2823; --text:#cfc8bb; --dim:#8f887b;
+  --paper:#fff9f4; --ink:#000; --moss:#5f6b4e; --moss-l:#9aaa7c;
+  --serif:"Noto Serif TC","Songti TC","PMingLiU",serif; --en:"EB Garamond","Times New Roman",serif;
+}
+*{box-sizing:border-box; scrollbar-width:thin; scrollbar-color:#2b2823 transparent}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#2b2823;border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:#443f37}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--serif);font-weight:300;font-size:16px;line-height:2;letter-spacing:.06em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1100px;margin:0 auto;padding:0 32px}
+.wide{max-width:1320px;margin:0 auto;padding:0 32px}
+.en{font-family:var(--en);letter-spacing:.18em;text-transform:uppercase;font-size:13px;color:var(--dim)}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--moss-l);margin-left:10px;vertical-align:middle}
+
+/* 進度條與頂列 */
+#bar{position:fixed;left:0;top:0;height:2px;width:0;background:var(--moss-l);z-index:60}
+header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px 32px;background:linear-gradient(#0f0e0cee,#0f0e0c00);transition:background .4s}
+header.solid{background:#0f0e0cf2;border-bottom:1px solid var(--line)}
+header .brand{font-size:14px;color:var(--paper);letter-spacing:.2em}
+header nav{display:flex;gap:26px}
+header nav a{font-size:13px;color:var(--dim);transition:color .3s}
+header nav a:hover,header nav a.on{color:var(--paper)}
+
+/* 封面 */
+.cover{min-height:100vh;display:grid;grid-template-columns:minmax(300px,5fr) 7fr;align-items:center;gap:40px;padding:120px 6vw 80px;position:relative}
+.cover h1{font-weight:400;color:var(--paper);font-size:clamp(30px,3.4vw,52px);line-height:1.6;letter-spacing:.1em;margin:26px 0 30px}
+.cover h1 span{display:block;white-space:nowrap}
+.cover p.lead{max-width:30em;color:var(--text);margin:0 0 36px}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;font-size:13px;color:var(--dim);border-top:1px solid var(--line);padding-top:22px;max-width:30em}
+.meta b{font-weight:400;color:var(--text)}
+.stage{position:relative;perspective:1600px}
+.stage .pc{border-radius:8px;overflow:hidden;box-shadow:0 60px 120px -30px #000,0 0 0 1px #ffffff14;transform:rotateY(-9deg) rotateX(3deg) translateZ(0);transform-origin:left center;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.stage:hover .pc{transform:rotateY(-3deg) rotateX(1deg)}
+.stage .ph{position:absolute;right:-2.6vw;bottom:-16%;width:22%;border-radius:22px;overflow:hidden;border:6px solid #1c1a17;box-shadow:0 40px 80px -20px #000;transform:translateY(0);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.stage:hover .ph{transform:translateY(-14px)}
+.chrome{height:30px;background:#1c1a17;display:flex;align-items:center;gap:7px;padding:0 14px}
+.chrome i{width:9px;height:9px;border-radius:50%;background:#3a362f}
+.scroll-hint{position:absolute;left:6vw;bottom:34px;font-size:12px;color:var(--dim);letter-spacing:.3em;font-family:var(--en)}
+.scroll-hint::after{content:"";display:inline-block;width:60px;height:1px;background:var(--dim);margin-left:14px;vertical-align:middle;animation:pull 2.4s infinite}
+@keyframes pull{0%{transform:scaleX(0);transform-origin:left}50%{transform:scaleX(1);transform-origin:left}51%{transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
+
+/* 區塊 */
+section{padding:150px 0 40px;position:relative}
+.sec-head{display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:start;margin-bottom:70px}
+.num{font-family:var(--en);font-size:64px;line-height:1;color:#3a362f;letter-spacing:0}
+h2{font-weight:400;font-size:30px;line-height:1.6;letter-spacing:.1em;color:var(--paper);margin:8px 0 14px}
+.sec-head p{margin:0;max-width:38em}
+
+/* 需求 */
+.req{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.req div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 20px 30px;transition:background .4s}
+.req div:hover{background:var(--card)}
+.req small{display:block;font-size:12px;color:var(--dim);margin-bottom:10px}
+.req strong{display:block;font-weight:500;color:var(--paper);font-size:17px;line-height:1.7;margin-bottom:14px;min-height:3.4em}
+.req span{font-size:14px;line-height:1.9;display:block}
+
+/* 方向 */
+.quote{font-size:clamp(24px,2.9vw,40px);line-height:1.8;color:var(--paper);letter-spacing:.12em;font-weight:400;margin:0 0 80px}
+.quote em{font-style:normal;color:var(--moss-l)}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.four div{background:var(--bg);padding:34px 26px 38px}
+.four b{display:block;font-family:var(--en);font-weight:400;font-size:40px;line-height:1;color:var(--moss-l);margin-bottom:22px;letter-spacing:0}
+.four h3{font-weight:500;font-size:18px;color:var(--paper);margin:0 0 10px;letter-spacing:.1em}
+.four p{margin:0;font-size:14px;line-height:1.95}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:90px}
+.two h3{font-weight:500;font-size:18px;color:var(--paper);margin:0 0 18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.two ul{margin:0;padding:0;list-style:none}
+.two li{padding:9px 0 9px 22px;position:relative;font-size:15px}
+.two li::before{content:"";position:absolute;left:0;top:1.35em;width:10px;height:1px;background:var(--moss-l)}
+.measure{margin-top:90px;border:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr)}
+.measure div{padding:26px 22px;border-right:1px solid var(--line)}
+.measure div:last-child{border-right:0}
+.measure b{display:block;font-family:var(--en);font-weight:400;font-size:30px;color:var(--paper);letter-spacing:.02em;line-height:1.3}
+.measure span{font-size:13px;color:var(--dim)}
+.note{font-size:13px;color:var(--dim);margin-top:16px}
+
+/* 設計稿 */
+.screen{display:grid;grid-template-columns:200px 1fr;gap:40px;margin-bottom:90px;align-items:start}
+.screen .cap{position:sticky;top:110px}
+.screen .cap b{font-family:var(--en);font-weight:400;font-size:15px;color:var(--moss-l);letter-spacing:.1em}
+.screen .cap h3{font-weight:500;font-size:20px;color:var(--paper);margin:4px 0 12px;letter-spacing:.12em}
+.screen .cap p{margin:0;font-size:14px;line-height:1.9}
+.shot{border-radius:6px;overflow:hidden;box-shadow:0 50px 100px -40px #000,0 0 0 1px #ffffff12;cursor:zoom-in;background:var(--paper)}
+.shot img{width:100%;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.shot:hover img{transform:scale(1.015)}
+
+/* 手機 */
+.phones{display:grid;grid-template-columns:repeat(3,1fr);gap:56px;align-items:start;padding:0 4%}
+.phone{border-radius:34px;border:9px solid #1c1a17;overflow:hidden;box-shadow:0 60px 110px -40px #000,0 0 0 1px #ffffff14;cursor:zoom-in;background:var(--paper)}
+.phones figure{margin:0}
+.phones figure:nth-child(2){margin-top:90px}
+.phones figure:nth-child(3){margin-top:40px}
+.phones figcaption{font-size:14px;margin-top:22px;text-align:center}
+.phones figcaption b{display:block;font-weight:500;color:var(--paper);letter-spacing:.12em}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:90px}
+.rules div{border-top:1px solid var(--line);padding-top:20px;font-size:15px}
+.rules b{display:block;font-weight:500;color:var(--paper);margin-bottom:6px}
+
+/* 雙語切換 */
+.switch{display:inline-flex;border:1px solid var(--line);border-radius:40px;padding:4px;margin-bottom:40px}
+.switch button{font-family:var(--serif);font-size:14px;letter-spacing:.14em;color:var(--dim);background:none;border:0;padding:9px 28px;border-radius:40px;cursor:pointer;transition:all .4s}
+.switch button.on{background:var(--paper);color:#000}
+.swap{position:relative;border-radius:6px;overflow:hidden;box-shadow:0 50px 100px -40px #000,0 0 0 1px #ffffff12;margin-bottom:50px;background:var(--paper)}
+.swap img{width:100%;transition:opacity 1s ease}
+.swap img.b{position:absolute;inset:0;opacity:0}
+.lang-en .swap img.b{opacity:1}
+.lang-en .swap img.a{opacity:0}
+
+/* 規範 */
+.spec{display:grid;grid-template-columns:5fr 7fr;gap:50px;align-items:stretch}
+.sw{display:grid;gap:14px}
+.sw div{display:grid;grid-template-columns:96px 1fr;gap:20px;align-items:center;border:1px solid var(--line);padding:14px}
+.sw i{display:block;height:74px;border-radius:3px;border:1px solid #ffffff14}
+.sw b{display:block;font-weight:500;color:var(--paper);letter-spacing:.1em}
+.sw span{font-family:var(--en);font-size:15px;color:var(--dim);letter-spacing:.08em}
+.paper{background:var(--paper);color:#000;padding:50px 40px 42px;border-radius:4px;position:relative;font-weight:400}
+.paper::before{content:"";position:absolute;inset:0;opacity:.05;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");pointer-events:none}
+.paper .row{display:grid;grid-template-columns:104px 1fr;gap:20px;align-items:baseline;padding:16px 0;border-bottom:1px solid #0000001a}
+.paper .row:last-child{border-bottom:0}
+.paper .row small{font-family:var(--en);font-size:13px;letter-spacing:.06em;color:#0009;line-height:1.5}
+.t30{font-size:30px;line-height:1.45;letter-spacing:.08em;font-weight:500}
+.t20{font-size:20px;line-height:1.6;letter-spacing:.03em;font-weight:500}
+.t16{font-size:16px;line-height:2.1;letter-spacing:.06em}
+.t14{font-size:14px;letter-spacing:.08em}
+.tEn{font-family:var(--en);font-size:14px;letter-spacing:.02em}
+
+/* 交付 時程 費用 */
+.deliver{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.deliver div{background:var(--bg);padding:28px 24px 32px}
+.deliver b{display:block;font-weight:500;color:var(--paper);font-size:17px;margin-bottom:8px;letter-spacing:.1em}
+.deliver span{font-size:14px;line-height:1.9;display:block}
+.time{margin-top:90px;position:relative;display:grid;grid-template-columns:repeat(5,1fr)}
+.time::before{content:"";position:absolute;left:0;right:0;top:6px;height:1px;background:var(--line)}
+.time div{position:relative;padding:34px 18px 0 0}
+.time div::before{content:"";position:absolute;left:0;top:0;width:13px;height:13px;border-radius:50%;background:var(--bg);border:1px solid var(--moss-l)}
+.time div.key::before{background:var(--moss-l)}
+.time small{font-family:var(--en);font-size:14px;color:var(--moss-l);letter-spacing:.08em}
+.time b{display:block;font-weight:500;color:var(--paper);letter-spacing:.1em}
+.time span{font-size:14px;line-height:1.9;display:block}
+.fee{margin-top:100px;display:grid;grid-template-columns:5fr 7fr;border:1px solid var(--line)}
+.fee .price{padding:50px 44px;border-right:1px solid var(--line);background:var(--card)}
+.fee .price small{font-size:13px;color:var(--dim)}
+.fee .price b{display:block;font-family:var(--en);font-weight:400;font-size:64px;color:var(--paper);letter-spacing:.02em;line-height:1.3}
+.fee .price span{font-size:14px}
+.fee .terms{padding:40px 44px;display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.fee h3{font-weight:500;font-size:15px;color:var(--paper);margin:0 0 10px;letter-spacing:.12em}
+.fee ul{margin:0;padding:0;list-style:none;font-size:14px}
+.fee li{padding:4px 0 4px 18px;position:relative}
+.fee li::before{content:"";position:absolute;left:0;top:1.2em;width:8px;height:1px;background:var(--moss-l)}
+
+/* 問題 與 說明 */
+.ask{counter-reset:q;border-top:1px solid var(--line)}
+.ask div{counter-increment:q;display:grid;grid-template-columns:70px 1fr 1.3fr;gap:20px;padding:26px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.ask div::before{content:"0" counter(q);font-family:var(--en);font-size:22px;color:var(--moss-l)}
+.ask b{font-weight:500;color:var(--paper);font-size:17px;letter-spacing:.08em}
+.ask span{font-size:14px}
+footer{padding:120px 0 70px;text-align:center;font-size:13px;color:var(--dim)}
+footer .big{font-size:26px;color:var(--paper);letter-spacing:.3em;margin-bottom:18px;font-weight:400}
+
+/* 進場動畫 */
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.12s}.rv.d2{transition-delay:.24s}.rv.d3{transition-delay:.36s}.rv.d4{transition-delay:.48s}
+.clip{clip-path:inset(0 0 100% 0);transition:clip-path 1.5s cubic-bezier(.2,.7,.2,1)}
+.clip.in{clip-path:inset(0 0 0 0)}
+
+/* 放大檢視 */
+#lb{position:fixed;inset:0;background:#000000ee;z-index:100;display:none;align-items:center;justify-content:center;cursor:zoom-out;padding:3vh 3vw}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:100%;box-shadow:0 0 0 1px #ffffff22}
+
+@media (max-width:900px){
+  header nav{display:none}
+  .cover{grid-template-columns:1fr;padding-top:110px}
+  .sec-head{grid-template-columns:1fr}
+  .req,.four,.measure,.deliver,.time,.rules{grid-template-columns:1fr 1fr}
+  .two,.spec,.fee,.fee .terms{grid-template-columns:1fr}
+  .screen{grid-template-columns:1fr;gap:16px}
+  .screen .cap{position:static}
+  .phones{grid-template-columns:1fr;padding:0 16%}
+  .phones figure:nth-child(n){margin-top:0}
+  .ask div{grid-template-columns:50px 1fr}
+  .ask span{grid-column:2}
+  .fee .price{border-right:0;border-bottom:1px solid var(--line)}
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header id="top">
+  <a class="brand" href="#cover">首頁視覺設計提案</a>
+  <nav>
+    <a href="#s1">需求</a><a href="#s2">設計方向</a><a href="#s3">電腦版</a><a href="#s4">手機版</a><a href="#s5">中英雙語</a><a href="#s6">設計規範</a><a href="#s7">時程與費用</a><a href="#s8">想請教</a>
+  </nav>
+</header>
+
+<!-- 封面 -->
+<div class="cover" id="cover">
+  <div>
+    <div class="en rv">Proposal<span class="dot"></span></div>
+    <h1 class="rv d1"><span>品牌形象網站</span><span>首頁視覺設計提案</span></h1>
+    <p class="lead rv d2">您指定的參考風格，我們先把它量過一遍，再做出一套不照抄、屬於自己的版面。這份提案直接給您看畫面：電腦版完整首頁六個區塊，加上手機版與英文版的樣張。</p>
+    <div class="meta rv d3">
+      <span>案件編號</span><b>TK26120812AKYQ76</b>
+      <span>提案日期</span><b>2026 年 12 月 11 日</b>
+      <span>提案範圍</span><b>品牌形象網站首頁｜電腦版＋手機版｜中文＋英文</b>
+      <span>示意品牌</span><b>山嵐（假想品牌，文案與照片皆為示意）</b>
+    </div>
+  </div>
+  <div class="stage rv d2">
+    <div class="pc"><div class="chrome"><i></i><i></i><i></i></div><img src="img/pc_zh_1.jpg" alt="電腦版中文首屏"></div>
+    <div class="ph"><img src="img/m_zh_1.jpg" alt="手機版中文首屏"></div>
+  </div>
+  <div class="scroll-hint">SCROLL</div>
+</div>
+
+<!-- 01 需求 -->
+<section id="s1"><div class="wrap">
+  <div class="sec-head rv"><div class="num">01</div><div><div class="en">What we heard</div><h2>我們聽到的需求</h2><p>以下五點照您來訊的原文整理，右邊是我們對應的做法。若有理解錯的地方，請直接指正。</p></div></div>
+  <div class="req">
+    <div class="rv"><small>設計範圍</small><strong>品牌形象網站首頁</strong><span>首頁一頁，從首屏到頁尾的所有區塊。本提案先以六個區塊示範。</span></div>
+    <div class="rv d1"><small>交付版本</small><strong>PC 版與手機版設計稿各一</strong><span>兩種寬度各自重新排版，不是把電腦版縮小。</span></div>
+    <div class="rv d2"><small>語系</small><strong>中文與英文兩種語系</strong><span>中文直排標題，英文改橫排並重新安排位置，共四組畫面。</span></div>
+    <div class="rv d3"><small>設計方式</small><strong>客製化設計，參考指定網站風格</strong><span>留下那份安靜的氣質，構圖、區塊與點綴色重新設計。</span></div>
+    <div class="rv d4"><small>不含項目</small><strong>切版與程式開發</strong><span>交付設計稿與規範文件，讓接手製作的人照著就能做。</span></div>
+  </div>
+</div></section>
+
+<!-- 02 方向 -->
+<section id="s2"><div class="wrap">
+  <div class="sec-head rv"><div class="num">02</div><div><div class="en">Direction</div><h2>設計方向</h2><p>參考網站好看的原因不是照片漂亮，也不是那幾筆墨。我們把它的首頁實際量過，才知道它靠的是什麼。</p></div></div>
+  <p class="quote rv">質感來自<em>留白</em>和<em>小字</em>，<br>不是來自大字和滿版照片。</p>
+  <div class="four">
+    <div class="rv"><b>1</b><h3>留白過半</h3><p>每個畫面至少一半是空的紙色。東西少，留下來的每一樣才有分量。</p></div>
+    <div class="rv d1"><b>2</b><h3>字小、行距寬</h3><p>標題不放大。細的明體、寬的行距，讀起來像一本印得很好的書。</p></div>
+    <div class="rv d2"><b>3</b><h3>不對稱</h3><p>照片大小各不相同、左右錯開，不排成整齊的格子，版面才會有呼吸。</p></div>
+    <div class="rv d3"><b>4</b><h3>只留一筆墨</h3><p>墨跡每個畫面最多一筆，細而淡。它是點到為止的記號，不是裝飾。</p></div>
+  </div>
+  <div class="measure rv">
+    <div><b>#FFF9F4</b><span>參考網站的底色</span></div>
+    <div><b>16 px</b><span>內文字級</span></div>
+    <div><b>2.1</b><span>內文行距（倍）</span></div>
+    <div><b>30 px</b><span>全頁最大的字</span></div>
+    <div><b>0 張</b><span>置中對齊的照片</span></div>
+  </div>
+  <p class="note rv">以上是我們在參考網站首頁（視窗寬 1920）實際量到的數值，本提案的版面以這組數值為起點。</p>
+  <div class="two">
+    <div class="rv"><h3>留下來的</h3><ul><li>暖米白的紙感底色</li><li>低飽和、自然光的照片</li><li>明體配寬行距，中文標題直排</li><li>大面積留白與不對稱的錯位</li><li>緩慢、安靜的進場節奏</li></ul></div>
+    <div class="rv d1"><h3>換成自己的</h3><ul><li>首屏構圖：改成一張直幅配一張小橫幅，標題寫在留白上</li><li>區塊順序與排法：依貴公司實際內容安排</li><li>墨跡：從大筆刷收成一筆細痕，可以整個拿掉</li><li>點綴色：改用苔綠，只出現在極小的地方</li><li>字體：參考網站用的是日文付費字體，改用可商用的中文明體</li></ul></div>
+  </div>
+</div></section>
+
+<!-- 03 電腦版 -->
+<section id="s3"><div class="wide">
+  <div class="wrap" style="padding:0"><div class="sec-head rv"><div class="num">03</div><div><div class="en">Desktop · Chinese</div><h2>電腦版首頁，完整六個區塊</h2><p>由上到下就是訪客捲動時看到的順序。點任何一張可以放大看細節。</p></div></div></div>
+
+  <div class="screen"><div class="cap rv"><b>01</b><h3>首屏</h3><p>一張直幅的山谷配一張小橫幅的老屋，左右錯開。標題兩行直排，寫在留白上，不壓照片。</p></div><div class="shot clip"><img src="img/pc_zh_1.jpg" alt="首屏"></div></div>
+  <div class="screen"><div class="cap rv"><b>02</b><h3>品牌宣言</h3><p>畫面左上完全留空。三行直排內文配一行標題，照片貼著左緣被切掉一點。</p></div><div class="shot clip"><img src="img/pc_zh_2.jpg" alt="品牌宣言" loading="lazy"></div></div>
+  <div class="screen"><div class="cap rv"><b>03</b><h3>我們做的事</h3><p>三個項目由右上往左下階梯排列，三張照片大小、比例都不同，不做並排的三欄卡片。</p></div><div class="shot clip"><img src="img/pc_zh_3.jpg" alt="我們做的事" loading="lazy"></div></div>
+  <div class="screen"><div class="cap rv"><b>04</b><h3>據點</h3><p>全頁最大的一張照片放在這裡，從右邊出血。左邊只留三個直排地名。</p></div><div class="shot clip"><img src="img/pc_zh_4.jpg" alt="據點" loading="lazy"></div></div>
+  <div class="screen"><div class="cap rv"><b>05</b><h3>成員</h3><p>四張人物照高低錯落，像隨手排在桌上。照片都不大，把空間讓給留白。</p></div><div class="shot clip"><img src="img/pc_zh_5.jpg" alt="成員" loading="lazy"></div></div>
+  <div class="screen"><div class="cap rv"><b>06</b><h3>聯絡與頁尾</h3><p>一張又寬又扁的山路當收尾，旁邊一句直排的邀請。頁尾只有一條細線和三組小字。</p></div><div class="shot clip"><img src="img/pc_zh_6.jpg" alt="聯絡與頁尾" loading="lazy"></div></div>
+</div></section>
+
+<!-- 04 手機版 -->
+<section id="s4"><div class="wrap">
+  <div class="sec-head rv"><div class="num">04</div><div><div class="en">Mobile</div><h2>手機版</h2><p>手機不是把電腦版縮小。照片改成上下排，但仍然一張靠左、一張靠右，保留錯位的節奏。</p></div></div>
+  <div class="phones">
+    <figure class="rv"><div class="phone"><img src="img/m_zh_1.jpg" alt="手機版中文首屏" loading="lazy"></div><figcaption><b>首屏｜中文</b>主標題保留直排</figcaption></figure>
+    <figure class="rv d1"><div class="phone"><img src="img/m_zh_3.jpg" alt="手機版中文 我們做的事" loading="lazy"></div><figcaption><b>我們做的事｜中文</b>三個項目左右交錯</figcaption></figure>
+    <figure class="rv d2"><div class="phone"><img src="img/m_en_1.jpg" alt="手機版英文首屏" loading="lazy"></div><figcaption><b>首屏｜英文</b>直排標題換成一條細線</figcaption></figure>
+  </div>
+  <div class="rules">
+    <div class="rv"><b>照片仍然不對稱</b>上下排列，寬度各不相同，左右留白不一樣寬。</div>
+    <div class="rv d1"><b>只有主標題直排</b>其餘文字改成橫排靠左，小螢幕上才讀得順。</div>
+    <div class="rv d2"><b>導覽收進選單</b>右上角兩條細線，點開才出現，不佔畫面。</div>
+  </div>
+</div></section>
+
+<!-- 05 雙語 -->
+<section id="s5"><div class="wide" id="langbox">
+  <div class="wrap" style="padding:0"><div class="sec-head rv"><div class="num">05</div><div><div class="en">Bilingual</div><h2>中文與英文</h2><p>參考網站只有日文，沒有英文版可以參考，所以英文版是這個案子最需要設計的地方。中文靠直排撐起氣質，英文不能直排，我們改用一條垂直細線保留「直」的節奏。請切換看看。</p></div></div></div>
+  <div style="text-align:center" class="rv"><div class="switch"><button class="on" data-l="zh">中文</button><button data-l="en">English</button></div></div>
+  <div class="swap rv"><img class="a" src="img/pc_zh_1.jpg" alt="首屏中文" loading="lazy"><img class="b" src="img/pc_en_1.jpg" alt="首屏英文" loading="lazy"></div>
+  <div class="swap rv"><img class="a" src="img/pc_zh_2.jpg" alt="宣言中文" loading="lazy"><img class="b" src="img/pc_en_2.jpg" alt="宣言英文" loading="lazy"></div>
+  <div class="wrap" style="padding:0"><div class="rules" style="margin-top:30px">
+    <div class="rv"><b>骨架不變</b>底色、照片的位置、留白的比例，兩個語系完全一樣。</div>
+    <div class="rv d1"><b>直排改橫排</b>英文用細的襯線體橫排靠左，標題位置加一條垂直細線。</div>
+    <div class="rv d2"><b>小標改全大寫</b>區塊小標用全大寫小字、拉寬字距，當作視線的引導。</div>
+  </div></div>
+</div></section>
+
+<!-- 06 規範 -->
+<section id="s6"><div class="wrap">
+  <div class="sec-head rv"><div class="num">06</div><div><div class="en">Design system</div><h2>設計規範</h2><p>設計稿之外，我們會把顏色、字級、間距整理成規範文件。右邊這塊不是圖片，是用真的字排出來的。</p></div></div>
+  <div class="spec">
+    <div class="sw rv">
+      <div><i style="background:#fff9f4"></i><p style="margin:0"><b>紙白</b><span>#FFF9F4 · 底色</span></p></div>
+      <div><i style="background:#000"></i><p style="margin:0"><b>墨黑</b><span>#000000 · 文字</span></p></div>
+      <div><i style="background:#5f6b4e"></i><p style="margin:0"><b>苔綠</b><span>#5F6B4E · 點綴</span></p></div>
+    </div>
+    <div class="paper rv d1">
+      <div class="row"><small>標題<br>30 / 1.45 / 0.08</small><div class="t30">山不說話，但記得一切</div></div>
+      <div class="row"><small>小標<br>20 / 1.6 / 0.03</small><div class="t20">老屋修復</div></div>
+      <div class="row"><small>內文<br>16 / 2.1 / 0.06</small><div class="t16">老屋、梯田、祭典與手藝，是一代一代人留在山裡的答案。我們把它們留下來，也讓它們繼續被使用。</div></div>
+      <div class="row"><small>導覽<br>14 / 0.08</small><div class="t14">關於我們　服務　據點　成員　聯絡</div></div>
+      <div class="row"><small>英文標籤<br>14 / 0.02</small><div class="tEn">Statement · What we do · Area · Member · Contact</div></div>
+    </div>
+  </div>
+  <p class="note rv">字級單位是像素，後面依序是行距（倍）與字距。中文暫定思源宋體，正式製作前會再確認授權。</p>
+</div></section>
+
+<!-- 07 交付 時程 費用 -->
+<section id="s7"><div class="wrap">
+  <div class="sec-head rv"><div class="num">07</div><div><div class="en">Deliverables · Schedule · Fee</div><h2>交付內容、時程與費用</h2><p>以下是我們的提議，都可以再調整。</p></div></div>
+  <div class="deliver">
+    <div class="rv"><b>四組設計稿</b><span>電腦版中文、電腦版英文、手機版中文、手機版英文。每組一張整頁長圖，加各區塊的分圖。</span></div>
+    <div class="rv d1"><b>設計規範文件</b><span>顏色、字體、字級、行距、區塊間距、圖片尺寸，以及電腦與手機之間怎麼切換。</span></div>
+    <div class="rv d2"><b>素材包</b><span>設計稿用到的照片、透明背景的墨跡、字體名稱與字重清單。</span></div>
+    <div class="rv d3"><b>可捲動的預覽</b><span>一個能在瀏覽器裡實際捲動的預覽頁，方便您內部傳閱與確認。</span></div>
+  </div>
+  <div class="time">
+    <div class="rv"><small>第 1–2 天</small><b>內容盤點</b><span>收齊標誌、文案、照片，確認首頁有哪些區塊。</span></div>
+    <div class="rv d1 key"><small>第 3–5 天</small><b>首屏方向稿</b><span>先做首屏給您看，方向確認了才往下做。</span></div>
+    <div class="rv d2"><small>第 6–10 天</small><b>電腦版全頁</b><span>中文版完整首頁，含第一輪修改。</span></div>
+    <div class="rv d3"><small>第 11–13 天</small><b>手機版與英文版</b><span>其餘三組畫面，含第二輪修改。</span></div>
+    <div class="rv d4 key"><small>第 14 天</small><b>交付</b><span>設計稿、規範文件、素材包一次交齊。</span></div>
+  </div>
+  <p class="note rv">天數為工作天，從收齊資料當天起算，不含等待您回覆確認的時間。</p>
+  <div class="fee rv">
+    <div class="price"><small>設計費用（新台幣）</small><b>10,000</b><span>含上述全部交付內容與兩輪修改。</span></div>
+    <div class="terms">
+      <div><h3>包含</h3><ul><li>首頁一頁，四組畫面</li><li>首屏方向稿一個方向</li><li>兩輪修改（每輪彙整後一次提出）</li><li>設計規範文件與素材包</li></ul></div>
+      <div><h3>不包含</h3><ul><li>切版與程式開發</li><li>標誌設計、文案撰寫與翻譯</li><li>付費圖庫與付費字體的授權費</li><li>方向確認後整個推翻重做</li></ul></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 08 想請教 -->
+<section id="s8"><div class="wrap">
+  <div class="sec-head rv"><div class="num">08</div><div><div class="en">Before we start</div><h2>開始之前，想先請教五件事</h2><p>這五件事會直接影響版面怎麼排，愈早知道，初稿愈準。</p></div></div>
+  <div class="ask">
+    <div class="rv"><b>貴公司的行業與品牌名稱</b><span>目前畫面用的是假想品牌「山嵐」。知道真正的行業後，照片題材與語氣會跟著換。</span></div>
+    <div class="rv"><b>首頁要放哪些區塊</b><span>例如：品牌介紹、服務、據點、成員、最新消息、聯絡。有現成的文案最好。</span></div>
+    <div class="rv"><b>照片從哪裡來</b><span>貴公司提供、另外拍攝，或由我們先做示意照。人物與實際場景建議用真的照片。</span></div>
+    <div class="rv"><b>英文文案由誰提供</b><span>英文字數與中文差很多，會影響英文版的排法。</span></div>
+    <div class="rv"><b>之後用什麼工具做網站</b><span>參考網站是用日本的免寫程式建站工具 STUDIO 做的。知道接手的工具，規範文件可以照它的填法來寫。</span></div>
+  </div>
+</div></section>
+
+<footer><div class="big">謝謝您的時間</div>首頁視覺設計提案｜案件 TK26120812AKYQ76｜2026.12.11</footer>
+
+<div id="lb"><img alt=""></div>
+<script>
+// 進場動畫
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// 設計稿用「由上往下揭開」:被裁掉的元素自己量不到可見範圍,改成看它外層那一列
+const ioClip=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.clip').forEach(c=>c.classList.add('in'));ioClip.unobserve(e.target);}})},{threshold:.15});
+document.querySelectorAll('.clip').forEach(el=>ioClip.observe(el.parentElement));
+// 進度條、頂列、目前區塊
+const bar=document.getElementById('bar'),top_=document.getElementById('top'),links=[...document.querySelectorAll('header nav a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+function onScroll(){
+  const h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+  bar.style.width=(max>0?h.scrollTop/max*100:0)+'%';
+  top_.classList.toggle('solid',h.scrollTop>80);
+  let cur=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*.4)cur=i;});
+  links.forEach((a,i)=>a.classList.toggle('on',i===cur));
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+// 中英切換
+const box=document.getElementById('langbox');
+document.querySelectorAll('.switch button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.switch button').forEach(x=>x.classList.toggle('on',x===b));
+  box.classList.toggle('lang-en',b.dataset.l==='en');
+}));
+// 放大檢視
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+document.querySelectorAll('.shot img,.phone img').forEach(im=>im.parentElement.addEventListener('click',()=>{lbi.src=im.src;lb.classList.add('on');}));
+lb.addEventListener('click',()=>lb.classList.remove('on'));
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on');});
+</script>
+</body>
+</html>
